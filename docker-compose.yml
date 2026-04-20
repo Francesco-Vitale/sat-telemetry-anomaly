@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  pipeline:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+    command: python run_baseline.py --regenerate --plot
+
+  test:
+    build: .
+    command: pytest tests/ -v
+    volumes:
+      - ./data:/app/data
