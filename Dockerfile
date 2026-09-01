@@ -8,10 +8,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy source
 COPY src/ ./src/
-COPY run_baseline.py .
+COPY tests/ ./tests/
+COPY run_baseline.py run_ml_pipeline.py run_fleet_pipeline.py ./
 
-# Data and reports directories
-RUN mkdir -p data/raw reports
+# Data, model, and report directories
+RUN mkdir -p data/raw data/fleet data/shift models reports/fleet
 
-# Default: run baseline pipeline and generate plots
-CMD ["python", "run_baseline.py", "--regenerate", "--plot"]
+# Default: run the Week 4 hybrid fleet pipeline and generate plots.
+# (Week 2/3 pipelines are still available — see docker-compose.yml.)
+CMD ["python", "run_fleet_pipeline.py", "--plot"]

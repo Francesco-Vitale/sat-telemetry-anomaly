@@ -1,7 +1,7 @@
 version: "3.9"
 
 services:
-  pipeline:
+  baseline:
     build: .
     volumes:
       - ./data:/app/data
@@ -9,6 +9,26 @@ services:
     environment:
       - PYTHONDONTWRITEBYTECODE=1
     command: python run_baseline.py --regenerate --plot
+
+  ml_pipeline:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+    command: python run_ml_pipeline.py --regenerate --plot
+
+  fleet:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+    command: python run_fleet_pipeline.py --plot --multiseed 1234 1 42 777 2024
 
   test:
     build: .

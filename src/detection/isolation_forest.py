@@ -56,6 +56,10 @@ class PerChannelIsolationForest:
         self.random_state  = random_state
         self._models: dict[str, IsolationForest] = {}
         self._scalers: dict[str, StandardScaler] = {}
+        # BUGFIX (v1 -> v2): calibration bounds fixed at fit() time on the
+        # training distribution (see note in score(), below).
+        self._lo: dict[str, float] = {}
+        self._hi: dict[str, float] = {}
 
     def fit(self, df: pd.DataFrame) -> "PerChannelIsolationForest":
         self._columns = list(df.columns)
@@ -71,13 +75,28 @@ class PerChannelIsolationForest:
             model.fit(X)
             self._models[ch]  = model
             self._scalers[ch] = scaler
+            # Calibrate the [0, 1] mapping on the TRAINING distribution once,
+            # not on whatever window happens to be passed to score() later.
+            train_inverted = -model.score_samples(X)
+            self._lo[ch] = float(train_inverted.min())
+            self._hi[ch] = float(train_inverted.max())
         return self
 
     def score(self, df: pd.DataFrame) -> pd.DataFrame:
         """
-        Return anomaly scores ∈ (0, 1). Higher = more anomalous.
+        Return anomaly scores in [0, 1]. Higher = more anomalous.
         IsolationForest.score_samples returns negative average path lengths
-        (more negative = more anomalous). We invert and rescale to (0, 1).
+        (more negative = more anomalous). We invert and rescale to [0, 1].
+
+        BUGFIX (v1 -> v2): v1 recomputed min/max on *whichever DataFrame was
+        passed to score()*, independently for validation and test calls.
+        That means "0.6" on the validation set and "0.6" on the test set
+        did not correspond to the same anomalousness — so a threshold tuned
+        on validation scores did not transfer to the test set at all. We now
+        calibrate lo/hi once on the training distribution (in fit()) and
+        reuse those fixed bounds for every future score() call, clipping to
+        [0, 1] so out-of-range (more anomalous than anything seen in
+        training) samples saturate at 1.0 instead of blowing up the scale.
         """
         if not self._models:
             raise RuntimeError("Not fitted. Call fit() first.")
@@ -85,10 +104,9 @@ class PerChannelIsolationForest:
         for ch in self._columns:
             X   = self._scalers[ch].transform(df[[ch]])
             raw = self._models[ch].score_samples(X)   # negative, lower = worse
-            # Map to [0, 1]: invert sign, min-max scale
             inverted = -raw
-            lo, hi = inverted.min(), inverted.max()
-            scaled  = (inverted - lo) / (hi - lo + 1e-9)
+            lo, hi = self._lo[ch], self._hi[ch]
+            scaled  = np.clip((inverted - lo) / (hi - lo + 1e-9), 0.0, 1.0)
             result[ch] = scaled
         return result.astype(float)
 
@@ -97,7 +115,8 @@ class PerChannelIsolationForest:
 
     def save(self, path: str) -> None:
         joblib.dump({"models": self._models, "scalers": self._scalers,
-                     "columns": self._columns}, path)
+                     "columns": self._columns,
+                     "lo": self._lo, "hi": self._hi}, path)
 
     @classmethod
     def load(cls, path: str) -> "PerChannelIsolationForest":
@@ -106,6 +125,8 @@ class PerChannelIsolationForest:
         obj._models   = d["models"]
         obj._scalers  = d["scalers"]
         obj._columns  = d["columns"]
+        obj._lo       = d.get("lo", {})
+        obj._hi       = d.get("hi", {})
         return obj
 
 
@@ -144,6 +165,10 @@ class MultivariateIsolationForest:
         self._model:  Optional[IsolationForest] = None
         self._scaler: Optional[StandardScaler]  = None
         self._columns: list[str] = []
+        # BUGFIX (v1 -> v2): see PerChannelIsolationForest.score() docstring —
+        # calibration bounds are fixed at fit() time, not recomputed per call.
+        self._lo: float = 0.0
+        self._hi: float = 1.0
 
     def _build_features(self, df: pd.DataFrame) -> np.ndarray:
         frames = [df]
@@ -167,6 +192,9 @@ class MultivariateIsolationForest:
             n_jobs=-1,
         )
         self._model.fit(X_scaled)
+        train_inverted = -self._model.score_samples(X_scaled)
+        self._lo = float(train_inverted.min())
+        self._hi = float(train_inverted.max())
         return self
 
     def score(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -176,8 +204,7 @@ class MultivariateIsolationForest:
         X_scaled = self._scaler.transform(X)
         raw      = self._model.score_samples(X_scaled)
         inverted = -raw
-        lo, hi   = inverted.min(), inverted.max()
-        scaled   = (inverted - lo) / (hi - lo + 1e-9)
+        scaled   = np.clip((inverted - self._lo) / (self._hi - self._lo + 1e-9), 0.0, 1.0)
         # Broadcast single score to all channels
         score_matrix = np.tile(scaled[:, None], (1, len(self._columns)))
         return pd.DataFrame(score_matrix, index=df.index, columns=self._columns)
@@ -188,7 +215,8 @@ class MultivariateIsolationForest:
     def save(self, path: str) -> None:
         joblib.dump({"model": self._model, "scaler": self._scaler,
                      "columns": self._columns,
-                     "rolling_windows": self.rolling_windows}, path)
+                     "rolling_windows": self.rolling_windows,
+                     "lo": self._lo, "hi": self._hi}, path)
 
     @classmethod
     def load(cls, path: str) -> "MultivariateIsolationForest":
@@ -198,4 +226,6 @@ class MultivariateIsolationForest:
         obj._scaler         = d["scaler"]
         obj._columns        = d["columns"]
         obj.rolling_windows = d["rolling_windows"]
+        obj._lo             = d.get("lo", 0.0)
+        obj._hi             = d.get("hi", 1.0)
         return obj

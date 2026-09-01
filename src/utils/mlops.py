@@ -226,10 +226,25 @@ class ThresholdTuner:
         n_thresholds: int = 50,
         strategy: str = "f1",
         min_recall: float = 0.5,
+        no_anomaly_percentile: float = 99.5,
     ) -> None:
         self.n_thresholds = n_thresholds
         self.strategy     = strategy
         self.min_recall   = min_recall
+        # BUGFIX (v1 -> v2): channels with zero anomalies in the validation
+        # split used to fall back to `median(scores)` as their threshold.
+        # That flags ~50% of *all* test-set samples for that channel as
+        # anomalous, and because `aggregate_metrics` micro-sums tp/fp/fn
+        # across every channel (not just channels with true anomalies),
+        # a handful of sparsely-labeled channels were enough to crater the
+        # fleet-wide micro F1 even when the underlying detector was
+        # discriminative (see README "Diagnosing v1" section). A validation
+        # split with no positive examples tells us nothing about where the
+        # decision boundary should sit, so we fall back to a conservative,
+        # high percentile of the observed scores instead of the median —
+        # this trades a bit of recall on an untuned channel for not
+        # flooding the fleet-wide metric with false positives.
+        self.no_anomaly_percentile = no_anomaly_percentile
 
     def tune(
         self,
@@ -252,8 +267,12 @@ class ThresholdTuner:
             s = scores[ch].to_numpy()
 
             if t.sum() == 0:
-                # No anomalies in val set for this channel; use median score
-                best_thresholds[ch] = float(np.median(s))
+                # No anomalies in val set for this channel: median() used to
+                # be the fallback here, which flags ~half of all samples as
+                # anomalous on the test set. Use a conservative high
+                # percentile instead so an unlabeled channel stays quiet
+                # rather than dominating the fleet-wide false-positive count.
+                best_thresholds[ch] = float(np.percentile(s, self.no_anomaly_percentile))
                 continue
 
             lo, hi    = s.min(), s.max()

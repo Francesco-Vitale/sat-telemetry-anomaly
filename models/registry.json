@@ -4,13 +4,14 @@
     "version": "v1",
     "artifact_path": "models\\per_channel_if.joblib",
     "metrics": {
-      "macro_precision": 0.0181,
-      "macro_recall": 0.442,
-      "macro_f1": 0.0348,
-      "micro_precision": 0.003,
-      "micro_recall": 0.4756,
-      "micro_f1": 0.0059,
-      "channels_with_anomalies": 2
+      "macro_precision": 0.3269,
+      "macro_recall": 0.1848,
+      "macro_f1": 0.2361,
+      "micro_precision": 0.1181,
+      "micro_recall": 0.2073,
+      "micro_f1": 0.1504,
+      "channels_with_anomalies": 2,
+      "pa_micro_f1": 0.3608
     },
     "config": {
       "n_samples": 8640,
@@ -33,20 +34,21 @@
       "reports_dir": "reports"
     },
     "tags": [],
-    "registered_at": "2026-04-20T11:38:24"
+    "registered_at": "2026-09-01T12:23:27"
   },
   "MultivariateIF/v1": {
     "name": "MultivariateIF",
     "version": "v1",
     "artifact_path": "models\\multivariate_if.joblib",
     "metrics": {
-      "macro_precision": 0.025,
-      "macro_recall": 0.8478,
-      "macro_f1": 0.0485,
-      "micro_precision": 0.0042,
-      "micro_recall": 0.8293,
-      "micro_f1": 0.0083,
-      "channels_with_anomalies": 2
+      "macro_precision": 0.0,
+      "macro_recall": 0.0,
+      "macro_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "channels_with_anomalies": 2,
+      "pa_micro_f1": 0.0
     },
     "config": {
       "n_samples": 8640,
@@ -69,129 +71,21 @@
       "reports_dir": "reports"
     },
     "tags": [],
-    "registered_at": "2026-04-20T11:38:24"
-  },
-  "PerChannelIF/v2": {
-    "name": "PerChannelIF",
-    "version": "v2",
-    "artifact_path": "models\\per_channel_if.joblib",
-    "metrics": {
-      "macro_precision": 0.0181,
-      "macro_recall": 0.442,
-      "macro_f1": 0.0348,
-      "micro_precision": 0.003,
-      "micro_recall": 0.4756,
-      "micro_f1": 0.0059,
-      "channels_with_anomalies": 2
-    },
-    "config": {
-      "n_samples": 8640,
-      "sample_interval_s": 10,
-      "seed": 42,
-      "anomaly_fraction": 0.02,
-      "train_ratio": 0.7,
-      "if_n_estimators": 100,
-      "if_contamination": "auto",
-      "lstm_seq_len": 64,
-      "lstm_hidden_size": 64,
-      "lstm_num_layers": 2,
-      "lstm_dropout": 0.1,
-      "lstm_epochs": 30,
-      "lstm_batch_size": 128,
-      "lstm_lr": 0.001,
-      "lstm_threshold_k": 3.0,
-      "data_dir": "data/raw",
-      "model_dir": "models",
-      "reports_dir": "reports"
-    },
-    "tags": [],
-    "registered_at": "2026-04-20T13:15:01"
-  },
-  "MultivariateIF/v2": {
-    "name": "MultivariateIF",
-    "version": "v2",
-    "artifact_path": "models\\multivariate_if.joblib",
-    "metrics": {
-      "macro_precision": 0.025,
-      "macro_recall": 0.8478,
-      "macro_f1": 0.0485,
-      "micro_precision": 0.0042,
-      "micro_recall": 0.8293,
-      "micro_f1": 0.0083,
-      "channels_with_anomalies": 2
-    },
-    "config": {
-      "n_samples": 8640,
-      "sample_interval_s": 10,
-      "seed": 42,
-      "anomaly_fraction": 0.02,
-      "train_ratio": 0.7,
-      "if_n_estimators": 100,
-      "if_contamination": "auto",
-      "lstm_seq_len": 64,
-      "lstm_hidden_size": 64,
-      "lstm_num_layers": 2,
-      "lstm_dropout": 0.1,
-      "lstm_epochs": 30,
-      "lstm_batch_size": 128,
-      "lstm_lr": 0.001,
-      "lstm_threshold_k": 3.0,
-      "data_dir": "data/raw",
-      "model_dir": "models",
-      "reports_dir": "reports"
-    },
-    "tags": [],
-    "registered_at": "2026-04-20T13:15:01"
+    "registered_at": "2026-09-01T12:23:27"
   },
   "LSTMAutoencoder/v1": {
     "name": "LSTMAutoencoder",
     "version": "v1",
     "artifact_path": "models\\lstm_autoencoder.pt",
     "metrics": {
-      "macro_precision": 0.0477,
-      "macro_recall": 0.8019,
-      "macro_f1": 0.09,
-      "micro_precision": 0.008,
-      "micro_recall": 0.8049,
-      "micro_f1": 0.0158,
-      "channels_with_anomalies": 2
-    },
-    "config": {
-      "n_samples": 8640,
-      "sample_interval_s": 10,
-      "seed": 42,
-      "anomaly_fraction": 0.02,
-      "train_ratio": 0.7,
-      "if_n_estimators": 100,
-      "if_contamination": "auto",
-      "lstm_seq_len": 64,
-      "lstm_hidden_size": 64,
-      "lstm_num_layers": 2,
-      "lstm_dropout": 0.1,
-      "lstm_epochs": 30,
-      "lstm_batch_size": 128,
-      "lstm_lr": 0.001,
-      "lstm_threshold_k": 3.0,
-      "data_dir": "data/raw",
-      "model_dir": "models",
-      "reports_dir": "reports"
-    },
-    "tags": [],
-    "registered_at": "2026-04-20T13:17:21"
-  },
-  "PerChannelIF/v3": {
-    "name": "PerChannelIF",
-    "version": "v3",
-    "artifact_path": "models\\per_channel_if.joblib",
-    "metrics": {
-      "macro_precision": 0.0181,
-      "macro_recall": 0.442,
-      "macro_f1": 0.0348,
-      "micro_precision": 0.003,
-      "micro_recall": 0.4756,
-      "micro_f1": 0.0059,
+      "macro_precision": 0.5034,
+      "macro_recall": 0.4789,
+      "macro_f1": 0.4896,
+      "micro_precision": 0.1775,
+      "micro_recall": 0.5,
+      "micro_f1": 0.262,
       "channels_with_anomalies": 2,
-      "pa_micro_f1": 0.0123
+      "pa_micro_f1": 0.4633
     },
     "config": {
       "n_samples": 8640,
@@ -214,191 +108,6 @@
       "reports_dir": "reports"
     },
     "tags": [],
-    "registered_at": "2026-04-20T13:37:30"
-  },
-  "MultivariateIF/v3": {
-    "name": "MultivariateIF",
-    "version": "v3",
-    "artifact_path": "models\\multivariate_if.joblib",
-    "metrics": {
-      "macro_precision": 0.025,
-      "macro_recall": 0.8478,
-      "macro_f1": 0.0485,
-      "micro_precision": 0.0042,
-      "micro_recall": 0.8293,
-      "micro_f1": 0.0083,
-      "channels_with_anomalies": 2,
-      "pa_micro_f1": 0.01
-    },
-    "config": {
-      "n_samples": 8640,
-      "sample_interval_s": 10,
-      "seed": 42,
-      "anomaly_fraction": 0.02,
-      "train_ratio": 0.7,
-      "if_n_estimators": 100,
-      "if_contamination": "auto",
-      "lstm_seq_len": 64,
-      "lstm_hidden_size": 64,
-      "lstm_num_layers": 2,
-      "lstm_dropout": 0.1,
-      "lstm_epochs": 30,
-      "lstm_batch_size": 128,
-      "lstm_lr": 0.001,
-      "lstm_threshold_k": 3.0,
-      "data_dir": "data/raw",
-      "model_dir": "models",
-      "reports_dir": "reports"
-    },
-    "tags": [],
-    "registered_at": "2026-04-20T13:37:31"
-  },
-  "LSTMAutoencoder/v2": {
-    "name": "LSTMAutoencoder",
-    "version": "v2",
-    "artifact_path": "models\\lstm_autoencoder.pt",
-    "metrics": {
-      "macro_precision": 0.0481,
-      "macro_recall": 0.7989,
-      "macro_f1": 0.0907,
-      "micro_precision": 0.0078,
-      "micro_recall": 0.8049,
-      "micro_f1": 0.0154,
-      "channels_with_anomalies": 2,
-      "pa_micro_f1": 0.0191
-    },
-    "config": {
-      "n_samples": 8640,
-      "sample_interval_s": 10,
-      "seed": 42,
-      "anomaly_fraction": 0.02,
-      "train_ratio": 0.7,
-      "if_n_estimators": 100,
-      "if_contamination": "auto",
-      "lstm_seq_len": 64,
-      "lstm_hidden_size": 64,
-      "lstm_num_layers": 2,
-      "lstm_dropout": 0.1,
-      "lstm_epochs": 30,
-      "lstm_batch_size": 128,
-      "lstm_lr": 0.001,
-      "lstm_threshold_k": 3.0,
-      "data_dir": "data/raw",
-      "model_dir": "models",
-      "reports_dir": "reports"
-    },
-    "tags": [],
-    "registered_at": "2026-04-20T13:39:51"
-  },
-  "PerChannelIF/v4": {
-    "name": "PerChannelIF",
-    "version": "v4",
-    "artifact_path": "models\\per_channel_if.joblib",
-    "metrics": {
-      "macro_precision": 0.0181,
-      "macro_recall": 0.442,
-      "macro_f1": 0.0348,
-      "micro_precision": 0.003,
-      "micro_recall": 0.4756,
-      "micro_f1": 0.0059,
-      "channels_with_anomalies": 2,
-      "pa_micro_f1": 0.0123
-    },
-    "config": {
-      "n_samples": 8640,
-      "sample_interval_s": 10,
-      "seed": 42,
-      "anomaly_fraction": 0.02,
-      "train_ratio": 0.7,
-      "if_n_estimators": 100,
-      "if_contamination": "auto",
-      "lstm_seq_len": 64,
-      "lstm_hidden_size": 64,
-      "lstm_num_layers": 2,
-      "lstm_dropout": 0.1,
-      "lstm_epochs": 30,
-      "lstm_batch_size": 128,
-      "lstm_lr": 0.001,
-      "lstm_threshold_k": 3.0,
-      "data_dir": "data/raw",
-      "model_dir": "models",
-      "reports_dir": "reports"
-    },
-    "tags": [],
-    "registered_at": "2026-04-26T11:10:39"
-  },
-  "MultivariateIF/v4": {
-    "name": "MultivariateIF",
-    "version": "v4",
-    "artifact_path": "models\\multivariate_if.joblib",
-    "metrics": {
-      "macro_precision": 0.025,
-      "macro_recall": 0.8478,
-      "macro_f1": 0.0485,
-      "micro_precision": 0.0042,
-      "micro_recall": 0.8293,
-      "micro_f1": 0.0083,
-      "channels_with_anomalies": 2,
-      "pa_micro_f1": 0.01
-    },
-    "config": {
-      "n_samples": 8640,
-      "sample_interval_s": 10,
-      "seed": 42,
-      "anomaly_fraction": 0.02,
-      "train_ratio": 0.7,
-      "if_n_estimators": 100,
-      "if_contamination": "auto",
-      "lstm_seq_len": 64,
-      "lstm_hidden_size": 64,
-      "lstm_num_layers": 2,
-      "lstm_dropout": 0.1,
-      "lstm_epochs": 30,
-      "lstm_batch_size": 128,
-      "lstm_lr": 0.001,
-      "lstm_threshold_k": 3.0,
-      "data_dir": "data/raw",
-      "model_dir": "models",
-      "reports_dir": "reports"
-    },
-    "tags": [],
-    "registered_at": "2026-04-26T11:10:39"
-  },
-  "LSTMAutoencoder/v3": {
-    "name": "LSTMAutoencoder",
-    "version": "v3",
-    "artifact_path": "models\\lstm_autoencoder.pt",
-    "metrics": {
-      "macro_precision": 0.0528,
-      "macro_recall": 0.8158,
-      "macro_f1": 0.0991,
-      "micro_precision": 0.008,
-      "micro_recall": 0.8171,
-      "micro_f1": 0.0159,
-      "channels_with_anomalies": 2,
-      "pa_micro_f1": 0.0195
-    },
-    "config": {
-      "n_samples": 8640,
-      "sample_interval_s": 10,
-      "seed": 42,
-      "anomaly_fraction": 0.02,
-      "train_ratio": 0.7,
-      "if_n_estimators": 100,
-      "if_contamination": "auto",
-      "lstm_seq_len": 64,
-      "lstm_hidden_size": 64,
-      "lstm_num_layers": 2,
-      "lstm_dropout": 0.1,
-      "lstm_epochs": 30,
-      "lstm_batch_size": 128,
-      "lstm_lr": 0.001,
-      "lstm_threshold_k": 3.0,
-      "data_dir": "data/raw",
-      "model_dir": "models",
-      "reports_dir": "reports"
-    },
-    "tags": [],
-    "registered_at": "2026-04-26T11:14:00"
+    "registered_at": "2026-09-01T12:26:20"
   }
 }

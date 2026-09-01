@@ -1,0 +1,20 @@
+{
+  "n_samples": 8640,
+  "sample_interval_s": 10,
+  "seed": 42,
+  "anomaly_fraction": 0.02,
+  "train_ratio": 0.7,
+  "if_n_estimators": 100,
+  "if_contamination": "auto",
+  "lstm_seq_len": 64,
+  "lstm_hidden_size": 64,
+  "lstm_num_layers": 2,
+  "lstm_dropout": 0.1,
+  "lstm_epochs": 30,
+  "lstm_batch_size": 128,
+  "lstm_lr": 0.001,
+  "lstm_threshold_k": 3.0,
+  "data_dir": "data/raw",
+  "model_dir": "models",
+  "reports_dir": "reports"
+}

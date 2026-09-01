@@ -1,0 +1,7 @@
+,mean_PR_AUC
+ZScore (σ=3),0.2144
+ZScore (σ=2.5),0.2144
+RollingIQR (k=1.5),0.030149999999999996
+RollingIQR (k=3.0),0.0158
+CUSUM (h=6),0.012
+CUSUM (h=4),0.012

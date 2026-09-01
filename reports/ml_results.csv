@@ -1,0 +1,7 @@
+detector,micro_f1,micro_precision,micro_recall,macro_f1,pa_micro_f1,mean_pr_auc
+ZScore,0.0531,0.0968,0.0366,0.0612,0.5897,0.2159
+CUSUM,0.0096,0.0048,1.0,0.0375,0.0096,0.0158
+RollingIQR,0.0334,0.0197,0.1098,0.0882,0.1597,0.034
+PerChannel-IF (tuned),0.1504,0.1181,0.2073,0.2361,0.3608,0.2121
+Multivariate-IF (tuned),0.0,0.0,0.0,0.0,0.0,0.0628
+LSTM-AE (tuned),0.262,0.1775,0.5,0.4896,0.4633,0.427
